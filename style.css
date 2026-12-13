@@ -13,6 +13,7 @@
     --couleur-jaune-survol:#d99f00;
     --couleur-blanche:#ffffff;
     --couleur-ligne-fine:#c9d9d3;
+    --couleur-rouge-erreur:#b91c1c;
     --police-titres:'Archivo Black', sans-serif;
     --police-corps:'Archivo', sans-serif;
 }
@@ -358,7 +359,7 @@ h2 {
 
 .projet-images figure {
     position: absolute;
-    transition: transform .4s ease shadow .4s ease;
+    transition: transform .4s ease, box-shadow .4s ease;
 }
 
 .projet-images .avant {
@@ -630,4 +631,27 @@ h2 {
     .hero h1 {
         font-size: 35px;
     }
+}
+
+.formulaire input,
+.formulaire textarea {
+    margin-bottom: 6px;
+}
+
+.formulaire input[aria-invalid="true"],
+.formulaire textarea[aria-invalid="true"] {
+    border: 2px solid var(--couleur-rouge-erreur);
+}
+
+.formulaire .erreur {
+    color: var(--couleur-rouge-erreur) ;
+    font-size: 14px;
+    min-height: 1.6em;
+    margin-bottom: 10px;
+}
+
+.formulaire .compteur {
+    font-size: 13px;
+    text-align: right;
+    margin-bottom: 10px;
 }

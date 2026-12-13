@@ -177,15 +177,19 @@
                     </a>
                 </div>
 
-                <form class="formulaire" action="https://formspree.io/f/xdeabqgo" method="POST">
+                <form class="formulaire" id="formulaire-contact" novalidate action="https://formspree.io/f/xdeabqgo" method="POST">
                     <label for="nom">Ton nom</label>
                     <input type="text" id="nom" name="nom" required>
+                    <p id="erreur-nom" class="erreur"></p>
 
                     <label for="email">Ton adresse e-mail</label>
                     <input type="email" id="email" name="email" required>
+                    <p id="erreur-email" class="erreur"></p>
 
                     <label for="message">Ton message</label>
-                    <textarea id="message" name="message" rows="5" required></textarea>
+                    <textarea id="message" name="message" rows="5" required minlength="10" aria-describedby="erreur-message"></textarea>
+                    <p id="erreur-message" class="erreur"></p>
+                    <p id="compteur" class="compteur">0 / 500</p>
 
                     <button type="submit">Envoyer le message</button>
                 </form>
