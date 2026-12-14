@@ -179,15 +179,15 @@
 
                 <form class="formulaire" id="formulaire-contact" novalidate action="https://formspree.io/f/xdeabqgo" method="POST">
                     <label for="nom">Ton nom</label>
-                    <input type="text" id="nom" name="nom" required>
+                    <input type="text" id="nom" name="nom" required minlength="2" aria-describedby="erreur-nom">
                     <p id="erreur-nom" class="erreur"></p>
 
                     <label for="email">Ton adresse e-mail</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" required aria-describedby="erreur-email">
                     <p id="erreur-email" class="erreur"></p>
 
                     <label for="message">Ton message</label>
-                    <textarea id="message" name="message" rows="5" required minlength="10" aria-describedby="erreur-message"></textarea>
+                    <textarea id="message" name="message" rows="5" required minlength="10" maxlength="500" aria-describedby="erreur-message"></textarea>
                     <p id="erreur-message" class="erreur"></p>
                     <p id="compteur" class="compteur">0 / 500</p>
 

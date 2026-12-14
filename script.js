@@ -3,7 +3,7 @@ const nav = document.querySelector(".nav-principale");
 
 bouton.addEventListener("click", function () {
     nav.classList.toggle("ouvert");
-    })
+});
 
 const messages = {
     nom: {
@@ -15,7 +15,7 @@ const messages = {
         typeMismatch: "Vérifie ton adresse, format prenom@domaine.com."
     },
     message: {
-        valueMissing: "Ecris ton message.",
+        valueMissing: "Écris ton message.",
         tooShort: "Ton message doit contenir au moins dix (10) caractères."
     }
 };
@@ -33,13 +33,13 @@ function verifierChamp(champ) {
     let valide = false;
 
     if (champ.validity.valueMissing || champ.value.trim() === "") {
-      texte = textes.valueMissing;      
+        texte = textes.valueMissing;
     } else if (champ.validity.typeMismatch) {
-      texte = textes.typeMismatch;
+        texte = textes.typeMismatch;
     } else if (champ.validity.tooShort) {
-      texte = textes.tooShort;
+        texte = textes.tooShort;
     } else {
-      valide = true;
+        valide = true;
     }
 
     trouverZone(champ).textContent = texte;
@@ -48,41 +48,38 @@ function verifierChamp(champ) {
 }
 
 formulaire.addEventListener("submit", function (event) {
-  event.preventDefault();
-  let premierInvalide = null;
+    event.preventDefault();
+    let premierInvalide = null;
 
-  champs.forEach(function (champ) {
-    const valide = verifierChamp(champ);
-    if (!valide && premierInvalide === null) {
-      premierInvalide = champ;
+    champs.forEach(function (champ) {
+        const valide = verifierChamp(champ);
+        if (!valide && premierInvalide === null) {
+            premierInvalide = champ;
+        }
+    });
+
+    if (premierInvalide === null) {
+        formulaire.submit();
+    } else {
+        premierInvalide.focus();
     }
-  });
-
-  if (premierInvalide === null) {
-    formulaire.submit();
-  } else {
-    premierInvalide.focus();
-  }
 });
 
 champs.forEach(function (champ) {
-  champ.addEventListener("blur", function () {
-    verifierChamp(champ);
-  });
-  champ.addEventListener("input", function () {
-    if (trouverZone(champ).textContent !== "") {
-      verifierChamp(champ);
-    }
-  });
+    champ.addEventListener("blur", function () {
+        verifierChamp(champ);
+    });
+    champ.addEventListener("input", function () {
+        if (trouverZone(champ).textContent !== "") {
+            verifierChamp(champ);
+        }
+    });
 });
 
-formulaire.querySelector("button").addEventListener("mousedown", function (event) {
-  event.preventDefault();
-});
 
 const champMessage = document.querySelector("#message");
 const compteur = document.querySelector("#compteur");
 
 champMessage.addEventListener("input", function () {
-  compteur.textContent = champMessage.value.length + " / 500";
+    compteur.textContent = champMessage.value.length + " / 500";
 });

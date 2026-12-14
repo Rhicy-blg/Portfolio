@@ -9,7 +9,7 @@
     --couleur-fond-sombres:#0f3f34;
     --couleur-fond-clairs:#e4f2ed;
     --couleur-texte:#16231f;
-    --couleur-jaune:#f5b700;
+    --couleur-jaune:#f9c52e;
     --couleur-jaune-survol:#d99f00;
     --couleur-blanche:#ffffff;
     --couleur-ligne-fine:#c9d9d3;
@@ -644,7 +644,7 @@ h2 {
 }
 
 .formulaire .erreur {
-    color: var(--couleur-rouge-erreur) ;
+    color: var(--couleur-rouge-erreur);
     font-size: 14px;
     min-height: 1.6em;
     margin-bottom: 10px;
