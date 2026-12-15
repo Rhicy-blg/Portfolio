@@ -646,7 +646,7 @@ h2 {
 .formulaire .erreur {
     color: var(--couleur-rouge-erreur);
     font-size: 14px;
-    min-height: 1.6em;
+    min-height: 3em;
     margin-bottom: 10px;
 }
 
