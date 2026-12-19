@@ -640,7 +640,7 @@ h2 {
 
 .formulaire input[aria-invalid="true"],
 .formulaire textarea[aria-invalid="true"] {
-    border: var(--couleur-rouge-erreur);
+    border-color : var(--couleur-rouge-erreur);
     box-shadow: 0 0 0 1px var(--couleur-rouge-erreur);
 }
 
