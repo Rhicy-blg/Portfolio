@@ -83,3 +83,26 @@ const compteur = document.querySelector("#compteur");
 champMessage.addEventListener("input", function () {
     compteur.textContent = champMessage.value.length + " / 500";
 });
+
+const conteneurCartes = document.querySelector(".cartes");
+
+fetch("services.json")
+    .then(function (reponse) {
+        return reponse.json();
+    })
+    .then(function (services) {
+        services.forEach(function (service) {
+            const carte = document.createElement("div");
+            carte.classList.add("carte");
+
+            const titre = document.createElement("h3");
+            titre.textContent = service.titre;
+
+            const texte = document.createElement("p");
+            texte.textContent = service.texte;
+
+            carte.appendChild(titre);
+            carte.appendChild(texte);
+            conteneurCartes.appendChild(carte);
+        });
+    });
