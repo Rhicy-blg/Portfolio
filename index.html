@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portfolio de Rhicy, étudiant en pharmacie et développeur web en formation.">
-    <meta property="og:title" content="Portfolio de Rhicy"> 
-    <meta property="og:type" content="website"> 
-    <meta property="og:url" content="https://Rhicy-blg.github.io/Portfolio/"> 
+    <meta property="og:title" content="Portfolio de Rhicy">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://Rhicy-blg.github.io/Portfolio/">
     <meta property="og:image" content="https://Rhicy-blg.github.io/Portfolio/images/moi.jpeg">
     <title>Portfolio de Rhicy BALOGOUN</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,7 +83,9 @@
         <section class="services" id="services">
             <div class="container">
                 <h2><span class="croix-jaune">+</span>Ce que je fais</h2>
+                <p id="message-services">Chargement...</p>
                 <div class="cartes"></div>
+                <button id="reessayer-services" class="bouton-jaune hidden">Réessayer</button>
             </div>
         </section>
 
@@ -157,7 +159,8 @@
                     </a>
                 </div>
 
-                <form class="formulaire" id="formulaire-contact" novalidate action="https://formspree.io/f/xdeabqgo" method="POST">
+                <form class="formulaire" id="formulaire-contact" novalidate action="https://formspree.io/f/xdeabqgo"
+                    method="POST">
                     <label for="nom">Ton nom</label>
                     <input type="text" id="nom" name="nom" required minlength="2" aria-describedby="erreur-nom">
                     <p id="erreur-nom" class="erreur"></p>
@@ -167,7 +170,8 @@
                     <p id="erreur-email" class="erreur"></p>
 
                     <label for="message">Ton message</label>
-                    <textarea id="message" name="message" rows="5" required minlength="10" maxlength="500" aria-describedby="erreur-message"></textarea>
+                    <textarea id="message" name="message" rows="5" required minlength="10" maxlength="500"
+                        aria-describedby="erreur-message"></textarea>
                     <p id="erreur-message" class="erreur"></p>
                     <p id="compteur" class="compteur">0 / 500</p>
 

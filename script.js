@@ -85,24 +85,45 @@ champMessage.addEventListener("input", function () {
 });
 
 const conteneurCartes = document.querySelector(".cartes");
+const messageServices = document.querySelector("#message-services");
+const boutonReessayer = document.querySelector("#reessayer-services");
 
-fetch("services.json")
-    .then(function (reponse) {
-        return reponse.json();
-    })
-    .then(function (services) {
+async function chargerServices() {
+    messageServices.textContent = "Chargement…";
+    conteneurCartes.innerHTML = "";
+    boutonReessayer.classList.add("hidden");
+
+    try {
+        const reponse = await fetch("services.json");
+        if (!reponse.ok) {
+            throw new Error("Statut " + reponse.status);
+        }
+        const services = await reponse.json();
+
+        conteneurCartes.innerHTML = "";
+        if (services.length === 0) {
+            messageServices.textContent = "Aucun service pour le moment.";
+            return;
+        }
+
         services.forEach(function (service) {
             const carte = document.createElement("div");
             carte.classList.add("carte");
-
             const titre = document.createElement("h3");
             titre.textContent = service.titre;
-
             const texte = document.createElement("p");
             texte.textContent = service.texte;
-
             carte.appendChild(titre);
             carte.appendChild(texte);
             conteneurCartes.appendChild(carte);
         });
-    });
+        messageServices.textContent = "";
+    } catch (erreur) {
+        console.error(erreur);
+        messageServices.textContent = "Impossible de charger les services pour le moment.";
+        boutonReessayer.classList.remove("hidden");
+    }
+}
+
+boutonReessayer.addEventListener("click", chargerServices);
+chargerServices();
